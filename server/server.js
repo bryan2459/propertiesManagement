@@ -167,7 +167,7 @@ app.post('/api/transactions', upload.array('attachments'), (req, res) => {
   }
   const attachments = (req.files || []).map((file) => ({
     originalName: file.originalname,
-    url: `/uploads/${file.filename}`
+    url: `http://localhost:4000/uploads/${file.filename}`
   }));
   db.run(
     'INSERT INTO TransactionTable (MonthID, Amount, TransactionDate, Description, Attachments) VALUES (?, ?, ?, ?, ?)',
@@ -195,7 +195,7 @@ app.put('/api/transactions/:id', upload.array('attachments'), (req, res) => {
     const existing = row.Attachments ? JSON.parse(row.Attachments) : [];
     const additions = (req.files || []).map((file) => ({
       originalName: file.originalname,
-      url: `/uploads/${file.filename}`
+      url: `http://localhost:4000/uploads/${file.filename}`
     }));
     const attachments = JSON.stringify([...existing, ...additions]);
     db.run(

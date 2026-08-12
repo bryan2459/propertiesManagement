@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 
 const apiBase = 'http://localhost:4000/api';
+const uploadsBase = 'http://localhost:4000';
+
+const getAttachmentUrl = (file) => {
+  const rawUrl = typeof file === 'string' ? file : file?.url;
+  if (!rawUrl) return '#';
+  if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+  return `${uploadsBase}${rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`}`;
+};
 
 const fetchJson = async (url, options) => {
   const res = await fetch(url, options);
@@ -338,7 +346,7 @@ function App() {
                     <span>${transaction.Amount}</span>
                     <div className="attachments">
                       {transaction.Attachments?.map((file, index) => (
-                        <a key={index} href={file.url} target="_blank" rel="noreferrer">
+                        <a key={index} href={getAttachmentUrl(file)} target="_blank" rel="noreferrer">
                           {file.originalName}
                         </a>
                       ))}
